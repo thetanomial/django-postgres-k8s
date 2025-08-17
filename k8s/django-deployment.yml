@@ -1,0 +1,22 @@
+# django-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myblog-app
+  namespace: myblog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: myblog-app
+  template:
+    metadata:
+      labels:
+        app: myblog-app
+    spec:
+      containers:
+      - name: django
+        image: myblog-app:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
